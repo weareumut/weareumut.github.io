@@ -15,7 +15,7 @@ import json, os, re, shutil, sys, html
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "_src")
-LANGS = {"tr": {"dir": "ltr", "prefix": ""}}  # İleride: "en": {"dir":"ltr","prefix":"en/"}, "ar": {"dir":"rtl","prefix":"ar/"}
+LANGS = {"tr": {"dir": "ltr", "prefix": ""}}  # Site yalnız Türkçedir.
 
 def read(p):
     with open(p, encoding="utf-8") as f:
@@ -57,6 +57,14 @@ def page(out_rel, meta, body, lang, preview):
     sub = meta.get("sub")
     if sub:
         out = out.replace(f'data-sub="{sub}">', f'data-sub="{sub}" aria-current="page">', 1)
+    # Kişisel arşiv fotoğrafları: küçük ekranlar için boyutlandırılmış türev (srcset)
+    def srcset(m):
+        tag, base, name = m.group(0), m.group(1), m.group(2)
+        if "srcset=" in tag:
+            return tag
+        return tag.replace(f'src="{base}real/{name}.webp"',
+            f'src="{base}real/{name}.webp" srcset="{base}derived/{name}-540.webp 540w, {base}real/{name}.webp 1080w" sizes="(max-width: 560px) 92vw, 440px"')
+    out = re.sub(r'<img[^>]*src="([^"]*?)real/([\w-]+)\.webp"[^>]*>', srcset, out)
     nav = meta.get("nav")
     if nav:
         out = out.replace(f'data-nav="{nav}">', f'data-nav="{nav}" aria-current="page">', 1)
@@ -85,7 +93,7 @@ def products_pages(lang):
         others = [x for x in items if x["slug"] != p["slug"]]
         other_cards = "\n".join(
             f'''          <li class="mini-card"><a href="{{{{root}}}}urunler/{x["slug"]}/">
-            <span class="thumb"><img src="{{{{root}}}}assets/img/products/{x["label_img"]}" width="{x["label_w"]}" height="{x["label_h"]}" alt="" loading="lazy"></span>
+            <span class="thumb"><img src="{{{{root}}}}assets/img/derived/{x["label_img"][:-5]}-420.webp" width="{x["label_w"]}" height="{x["label_h"]}" alt="" loading="lazy"></span>
             <span class="mini-txt"><span class="fam">{x["family"]}</span><span>{x["species"]} · {x["type"]}</span><span class="w">{x["weight"]}</span></span></a></li>'''
             for x in others)
         ctx = dict(p)

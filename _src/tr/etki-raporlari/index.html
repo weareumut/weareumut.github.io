@@ -26,6 +26,10 @@ sub: rapor
 
   <section class="section archive" aria-label="Rapor arşivi" style="padding-top:clamp(28px,4vw,48px)">
     <div class="wrap" id="arsiv" data-filter="tumu">
+      <div class="archive-head">
+        <span class="src-tag">Dış Kuruluş Raporu</span>
+        <p>Bu çalışma, belirtilen dış kuruluşun raporuna dayanmaktadır; UMUT’a ait gerçekleşmiş bir bağış veya saha faaliyeti değildir.</p>
+      </div>
       <fieldset class="filter" id="alan-filtre">
         <legend class="visually-hidden">Destek türüne göre filtrele</legend>
         <div class="seg seg--wrap">
@@ -42,6 +46,26 @@ sub: rapor
       <div class="empty-state" id="bos-durum" role="status"{{empty_hidden}}>
         <span class="ic"><img src="{{root}}assets/img/brand/icon-belgeleme.svg" alt="" width="60" height="60"></span>
         <p>Henüz doğrulanmış rapor eklenmedi.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section target-sec" aria-labelledby="hedef-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Sosyal Etkimiz</span>
+        <h2 id="hedef-title">UMUT’un hedeflenen sosyal etkisi</h2>
+        <p class="lead">UMUT’un sosyal destek modeli, sokak hayvanlarına beslenme desteği, bakım ve zor koşullarda acil yardım sağlamayı hedefler.</p>
+      </div>
+      <ul class="target-grid">
+        <li><span class="pr-ic"><img src="{{root}}assets/img/brand/icon-mama.svg" alt="" width="48" height="48" loading="lazy"></span><h3>Beslenme Desteği</h3><p>Mama ve su ihtiyaçlarına yönelik destek.</p></li>
+        <li><span class="pr-ic"><img src="{{root}}assets/img/brand/icon-tedavi.svg" alt="" width="48" height="48" loading="lazy"></span><h3>Tedavi ve Bakım</h3><p>Bakıma ihtiyaç duyan hayvanların veterinerlik hizmetlerine erişiminin desteklenmesi.</p></li>
+        <li><span class="pr-ic"><img src="{{root}}assets/img/brand/icon-barinak.svg" alt="" width="48" height="48" loading="lazy"></span><h3>Acil Destek</h3><p>Savaş ve afet bölgelerinde hayvanlara yönelik yardım çalışmalarının desteklenmesi.</p></li>
+      </ul>
+      <div class="commit-band">
+        <span class="pct">%20</span>
+        <p>Yıllık net kârımızın %20’sini ihtiyaç sahibi hayvanlara destek için ayırmayı taahhüt ediyoruz.
+          <span class="sub">Bağış yapmak, ürün satın almaktan bağımsız ve isteğe bağlıdır.</span></p>
       </div>
     </div>
   </section>

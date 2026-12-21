@@ -99,7 +99,6 @@ p { margin: 0 0 1em; }
 .nav-actions { display: flex; align-items: center; gap: 10px; margin-inline-start: 8px; }
 .nav-actions .btn { min-height: 44px; padding-inline: 1.2em; }
 .nav-track { font-weight: 700; font-size: .95rem; color: var(--green-text); }
-.lang { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-weight: 800; font-size: .9rem; color: var(--green-text); border: 1.5px solid var(--line); border-radius: 999px; }
 
 @media (max-width: 1080px) {
   .js .nav-toggle {
@@ -290,7 +289,6 @@ p { margin: 0 0 1em; }
 .footer-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; align-content: start; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-weight: 700; text-decoration: none; }
 .footer-links a:hover { text-decoration: underline; color: var(--beige); }
-.footer-lang { margin-top: 8px; font-weight: 700; }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .16); margin-top: 40px; padding-top: 20px; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; } }
 
@@ -956,3 +954,15 @@ figcaption { font-size: .85rem; color: #4d5f54; margin-top: 8px; }
 .photo-field input[type="file"] { position: absolute !important; width: 1px !important; height: 1px !important; min-height: 0; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); opacity: 0; }
 .page-hero h1.h1--long { font-size: clamp(1.9rem, 3.4vw, 3rem); overflow-wrap: break-word; }
 @media (max-width: 420px) { .page-hero h1.h1--long { font-size: clamp(1.55rem, 8vw, 2.1rem); } }
+
+/* Son tur: Etki Raporları ayrımı */
+.archive-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; background: var(--beige); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 22px; }
+.archive-head .src-tag { background: var(--white); margin: 0; }
+.archive-head p { margin: 0; flex: 1 1 320px; font-weight: 700; color: var(--green-deep); }
+.target-sec { background: var(--mint); }
+.target-grid { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.target-grid li { background: var(--white); border-radius: var(--radius); padding: 24px; }
+.target-grid .pr-ic { width: 72px; height: 72px; }
+.target-grid h3 { color: var(--green-deep); font-size: 1.2rem; margin: 0 0 .3em; }
+.target-grid p { margin: 0; color: var(--ink-soft); }
+@media (max-width: 860px) { .target-grid { grid-template-columns: 1fr; } }

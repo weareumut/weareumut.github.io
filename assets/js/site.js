@@ -139,6 +139,7 @@
   if (form) {
     var next = document.getElementById("destek-devam");
     var hintEl = document.getElementById("destek-ipucu");
+    next.disabled = false; // JS yokken düğme kapalı kalır
     var chosen = function () { return form.querySelector('input[name="destek"]:checked'); };
     var sync = function () {
       var c = chosen();
