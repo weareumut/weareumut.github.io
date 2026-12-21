@@ -1,0 +1,58 @@
+<!--
+title: UMUT | Bağış Yap — Destek Türünü Seç
+description: Desteklemek istediğin alanı seç: Beslenme Desteği, Tedavi ve Bakım, Acil Destek veya Genel Destek.
+nav: bagis
+-->
+<main id="icerik" class="flow-page">
+
+  <section class="flow" aria-labelledby="bagis-title">
+    <div class="wrap flow-grid">
+      <div class="flow-main">
+        <ol class="stepper" aria-label="Bağış adımları">
+          <li class="is-current" aria-current="step"><span class="n">1</span><span>Destek Türünü Seç</span></li>
+          <li><span class="n">2</span><span>Bağış Yönlendirme</span></li>
+        </ol>
+        <p class="eyebrow">Adım 1 / 2</p>
+        <h1 id="bagis-title">Nasıl destek olmak istersin?</h1>
+        <p class="lead">Desteklemek istediğin alanı seç. Seçimin, destek önceliğini belirtir.</p>
+
+        <form class="support-form" id="destek-form" action="{{root}}bagis/yonlendirme/" method="get" novalidate>
+          <fieldset class="support-options">
+            <legend class="visually-hidden">Destek türü</legend>
+            <div class="support-opt">
+              <input type="radio" name="destek" id="d-beslenme" value="beslenme">
+              <label for="d-beslenme"><span class="ic"><img src="{{root}}assets/img/brand/icon-mama.svg" alt="" width="44" height="44"></span><span class="txt"><strong>Beslenme Desteği</strong><span>Mama ve su ihtiyaçlarına destek.</span></span></label>
+            </div>
+            <div class="support-opt">
+              <input type="radio" name="destek" id="d-tedavi" value="tedavi">
+              <label for="d-tedavi"><span class="ic"><img src="{{root}}assets/img/brand/icon-tedavi.svg" alt="" width="44" height="44"></span><span class="txt"><strong>Tedavi ve Bakım</strong><span>Veterinerlik hizmetleri, tedavi ve bakım ihtiyaçlarına destek.</span></span></label>
+            </div>
+            <div class="support-opt">
+              <input type="radio" name="destek" id="d-acil" value="acil">
+              <label for="d-acil"><span class="ic"><img src="{{root}}assets/img/brand/icon-barinak.svg" alt="" width="44" height="44"></span><span class="txt"><strong>Acil Destek</strong><span>Savaş ve afet bölgelerinde hayvanlara destek.</span></span></label>
+            </div>
+            <div class="support-opt">
+              <input type="radio" name="destek" id="d-genel" value="genel">
+              <label for="d-genel"><span class="ic"><img src="{{root}}assets/img/brand/icon-bagis.svg" alt="" width="44" height="44"></span><span class="txt"><strong>Genel Destek</strong><span>İhtiyaç önceliğine göre esnek destek.</span></span></label>
+            </div>
+          </fieldset>
+          <div class="flow-actions">
+            <p class="flow-hint" id="destek-ipucu" aria-live="polite">Devam etmek için bir destek türü seç.</p>
+            <button class="btn btn-primary btn-lg" type="submit" id="destek-devam" aria-disabled="true" aria-describedby="destek-ipucu">Devam Et</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="flow-aside" aria-labelledby="ayri-title">
+        <h2 id="ayri-title" class="aside-title">Güven, açıklıkla başlar.</h2>
+        <p>UMUT’un tasarlanan sosyal iş modeli iki ayrı destek yoluna dayanır.</p>
+        <ul class="two-paths">
+          <li><span class="tag-pct">%20</span><div><strong>Sosyal Kâr Payı</strong><p>Yıllık net kârımızın %20’sini ihtiyaç sahibi hayvanlara ayırmayı taahhüt ediyoruz. Bu oran ürün fiyatının veya cironun %20’si değildir.</p></div></li>
+          <li><span class="tag-ic"><img src="{{root}}assets/img/brand/icon-bagis.svg" alt="" width="30" height="30"></span><div><strong>Gönüllü Bağışlar</strong><p>Ürün satın almaktan bağımsız olarak bağış yapılabilir. Önerilen modelde bağış işlemi ilgili dış kuruluşun resmî sayfasında gerçekleşir.</p></div></li>
+        </ul>
+        <p class="aside-note">UMUT üzerinden ödeme alınmaz; kart bilgileri istenmez.</p>
+      </aside>
+    </div>
+  </section>
+
+</main>

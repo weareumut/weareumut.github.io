@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="878.17 624.17 87.66 87.66"><defs><style>
+      .cls-1 {
+        letter-spacing: -.08em;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8 {
+        isolation: isolate;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-9, .cls-7, .cls-10, .cls-8 {
+        fill: #1b8442;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-6, .cls-7, .cls-8 {
+        font-family: Nunito-ExtraBold, Nunito;
+        font-variation-settings: 'wght' 800;
+        font-weight: 700;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-7, .cls-8 {
+        font-size: 22px;
+      }
+
+      .cls-3 {
+        letter-spacing: -.08em;
+      }
+
+      .cls-11, .cls-12, .cls-6 {
+        fill: #fff;
+      }
+
+      .cls-12, .cls-9 {
+        fill-rule: evenodd;
+      }
+
+      .cls-13 {
+        fill: #fdfeff;
+      }
+
+      .cls-5 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-6 {
+        font-size: 46px;
+      }
+
+      .cls-7 {
+        letter-spacing: .02em;
+      }
+
+      .cls-14 {
+        fill: #f4ebcb;
+      }
+
+      .cls-8 {
+        letter-spacing: .03em;
+      }
+    </style></defs><g id="Icon_Bagis" data-name="Icon Bagis">
+      <path class="cls-9" d="M922.75,654.66c-1.73-11.37-7.27-20.58-14.65-22.35-11.63-2.8-27.6,13.39-26.64,26.92,1.45,20.26,24.61,31.85,40.54,44.89,15.92-13.04,39.09-24.61,40.54-44.89,1.01-14.09-15.18-30.23-26.64-26.92-7.14,2.07-12.06,11.45-13.13,22.35h-.01Z"></path>
+    </g></svg>

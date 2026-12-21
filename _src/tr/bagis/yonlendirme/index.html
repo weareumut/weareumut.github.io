@@ -1,0 +1,56 @@
+<!--
+title: UMUT | Bağış Yap — Bağış Yönlendirme
+description: Destek tercihin ve bağış yönlendirmesi. UMUT kart veya ödeme bilgilerini toplamaz.
+nav: bagis
+-->
+<main id="icerik" class="flow-page">
+
+  <section class="flow" aria-labelledby="yonlendirme-title">
+    <div class="wrap flow-grid">
+      <div class="flow-main">
+        <ol class="stepper" aria-label="Bağış adımları">
+          <li class="is-done"><span class="n">1</span><span>Destek Türünü Seç</span></li>
+          <li class="is-current" aria-current="step"><span class="n">2</span><span>Bağış Yönlendirme</span></li>
+        </ol>
+        <p class="eyebrow">Adım 2 / 2</p>
+        <h1 id="yonlendirme-title">Desteğin nasıl ulaşacak?</h1>
+
+        <div class="choice-summary" id="tercih-ozet" data-state="none">
+          <span class="ic"><img id="tercih-ikon" src="{{root}}assets/img/brand/icon-bagis.svg" alt="" width="40" height="40"></span>
+          <div>
+            <p class="choice-line" data-when="chosen">Destek tercihin: <strong id="tercih-ad"></strong></p>
+            <p class="choice-line" data-when="none"><strong>Devam etmek için bir destek türü seç.</strong></p>
+            <p class="choice-note" data-when="chosen">Seçimin bir öncelik tercihidir; nihai dağılım ilgili kuruluşun bağış koşullarına göre belirlenir.</p>
+          </div>
+        </div>
+
+        <article class="org-card" aria-labelledby="org-title">
+          <h2 id="org-title">Animals Australia</h2>
+          <p>Animals Australia’nın kendi resmî bağış sayfasında sunulan destek seçeneklerini inceleyebilirsin. UMUT kart veya ödeme bilgilerini toplamaz.</p>
+          <p class="org-sep"><span class="tag-pct">%20</span>Bağışın, ürün satın alımından ve yıllık net kârın %20’sine ilişkin sosyal destek taahhüdünden bağımsızdır.</p>
+
+          <div class="btn-row org-actions">
+            <a class="btn btn-outline" href="{{root}}bagis/">Geri Dön</a>
+            <button class="btn btn-primary" type="button" id="dis-baglanti" aria-disabled="true" aria-describedby="baglanti-durum">Animals Australia’ya Git</button>
+          </div>
+          <p class="link-status" id="baglanti-durum" role="status">Bağış yönlendirme bağlantısı henüz etkin değil.</p>
+          <div class="newtab-note" id="yeni-sekme" hidden>
+            <p><strong>Yeni sekmede açılır.</strong></p>
+            <p>Bağışını tamamladıktan sonra bu sekmeye geri dönebilirsin.</p>
+          </div>
+        </article>
+      </div>
+
+      <aside class="flow-aside flow-aside--track" aria-labelledby="sonra-title">
+        <img src="{{root}}assets/img/brand/icon-belgeleme.svg" alt="" width="56" height="56">
+        <h2 id="sonra-title" class="aside-title">Desteğinin izini sür.</h2>
+        <p>Destek çalışmalarının nasıl ilerlediğini ve yayımlanmış sonuçları keşfet.</p>
+        <div class="btn-row">
+          <a class="btn btn-outline" href="{{root}}bagis-takibi/">Bağışını Takip Et</a>
+          <a class="text-link" href="{{root}}etki-raporlari/">Etki Raporlarını İncele</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>

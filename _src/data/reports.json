@@ -1,0 +1,5 @@
+{
+  "_not": "Yalnız kaynağı doğrulanmış ve proje sahibince onaylanmış raporlar eklenir. Kurgusal veya test verisi eklenmez. alan: beslenme | tedavi | acil. kaynak_turu: dis (Dış Kuruluş Raporu). Boş bırakılan alanlar 'Bu bilgi kaynak raporda belirtilmemiştir.' olarak gösterilir.",
+  "alanlar": ["baslik", "alan", "kaynak_turu", "kurulus", "bolge", "faaliyet_tarihi", "rapor_tarihi", "durum", "butce", "harcama", "gorseller", "rapor_url", "kaynak_url"],
+  "reports": []
+}
