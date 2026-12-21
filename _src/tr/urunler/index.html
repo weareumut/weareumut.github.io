@@ -1,0 +1,120 @@
+<!--
+title: UMUT | Ürünlerimiz
+description: YANIMDA, PAYLAŞ ve BİRLİKTE: sokak kedileri ve köpekleri için üç UMUT ürün ailesi.
+nav: urunler
+-->
+<main id="icerik">
+
+  <section class="page-hero page-hero--mint" aria-labelledby="urunler-title">
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="eyebrow">Ürünlerimiz</p>
+        <h1 id="urunler-title">Sokak hayvanları için UMUT.</h1>
+        <p class="lead">Farklı ihtiyaçlara ve paylaşım biçimlerine uygun üç ürün ailesini keşfet.</p>
+      </div>
+      <div class="page-hero-media">
+        <img src="{{root}}assets/img/products/UMUT_Family_Mockup_Studio.webp" width="1600" height="1029" alt="YANIMDA, PAYLAŞ ve BİRLİKTE ambalajları nane yeşili bir stüdyo zemininde bir arada." fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="section catalog" aria-label="Ürün aileleri" style="padding-top:clamp(32px,5vw,56px)">
+    <div class="wrap" id="katalog" data-filter="tumu">
+      <fieldset class="filter" id="tur-filtre">
+        <legend class="visually-hidden">Hayvan türüne göre filtrele</legend>
+        <div class="seg">
+          <input type="radio" name="tur" id="f-tumu" value="tumu" checked><label for="f-tumu">Tümü</label>
+          <input type="radio" name="tur" id="f-kedi" value="kedi"><label for="f-kedi"><img src="{{root}}assets/img/brand/icon-kedi.svg" alt="" width="24" height="24">Kedi</label>
+          <input type="radio" name="tur" id="f-kopek" value="kopek"><label for="f-kopek"><img src="{{root}}assets/img/brand/icon-kopek.svg" alt="" width="24" height="24">Köpek</label>
+        </div>
+        <p class="filter-status" id="filtre-durum" aria-live="polite">3 ürün ailesi · 6 ürün</p>
+      </fieldset>
+
+      <div class="family-list">
+      <article class="family-row" id="yanimda" aria-labelledby="yanimda-title">
+        <div class="family-row-media"><img src="{{root}}assets/img/products/UMUT_Yanimda_Studio_Rev90.webp" width="1600" height="1067" alt="YANIMDA kedi ve köpek ambalajları, nane yeşili stüdyo zemininde." loading="lazy"></div>
+        <div class="family-row-body">
+          <h2 id="yanimda-title" class="family-name">YANIMDA</h2>
+          <p class="family-line">Günlük ve pratik paylaşım.</p>
+          <ul class="tags" aria-label="Ürün bilgileri"><li>Yaş Mama</li><li class="only-all">Kedi · 100 g</li><li class="only-all">Köpek · 150 g</li><li class="only-kedi">Kedi · 100 g</li><li class="only-kopek">Köpek · 150 g</li></ul>
+          <div class="variants">
+              <a class="variant only-kedi-or-all" href="{{root}}urunler/yanimda-kedi/">
+                <img src="{{root}}assets/img/brand/icon-kedi.svg" alt="" width="32" height="32">
+                <span class="v-txt"><span class="v-name">Kedi</span><span class="v-meta">Somonlu · 100 g</span></span>
+                <span class="v-cta">Detayları Gör</span>
+              </a>
+              <a class="variant only-kopek-or-all" href="{{root}}urunler/yanimda-kopek/">
+                <img src="{{root}}assets/img/brand/icon-kopek.svg" alt="" width="32" height="32">
+                <span class="v-txt"><span class="v-name">Köpek</span><span class="v-meta">Tavuklu · 150 g</span></span>
+                <span class="v-cta">Detayları Gör</span>
+              </a>
+          </div>
+        </div>
+      </article>
+      <article class="family-row" id="paylas" aria-labelledby="paylas-title">
+        <div class="family-row-media"><img src="{{root}}assets/img/products/UMUT_PAYLAS_Mockup_02.webp" width="1600" height="1043" alt="PAYLAŞ kedi ve köpek ambalajları, nane yeşili stüdyo zemininde." loading="lazy"></div>
+        <div class="family-row-body">
+          <h2 id="paylas-title" class="family-name">PAYLAŞ</h2>
+          <p class="family-line">Düzenli besleme için.</p>
+          <ul class="tags" aria-label="Ürün bilgileri"><li>Kuru Mama</li><li class="only-all">Kedi</li><li class="only-all">Köpek</li><li class="only-all">500 g</li><li class="only-kedi">Kedi · 500 g</li><li class="only-kopek">Köpek · 500 g</li></ul>
+          <div class="variants">
+              <a class="variant only-kedi-or-all" href="{{root}}urunler/paylas-kedi/">
+                <img src="{{root}}assets/img/brand/icon-kedi.svg" alt="" width="32" height="32">
+                <span class="v-txt"><span class="v-name">Kedi</span><span class="v-meta">Tavuklu · 500 g</span></span>
+                <span class="v-cta">Detayları Gör</span>
+              </a>
+              <a class="variant only-kopek-or-all" href="{{root}}urunler/paylas-kopek/">
+                <img src="{{root}}assets/img/brand/icon-kopek.svg" alt="" width="32" height="32">
+                <span class="v-txt"><span class="v-name">Köpek</span><span class="v-meta">Tavuklu · 500 g</span></span>
+                <span class="v-cta">Detayları Gör</span>
+              </a>
+          </div>
+        </div>
+      </article>
+      <article class="family-row" id="birlikte" aria-labelledby="birlikte-title">
+        <div class="family-row-media"><img src="{{root}}assets/img/products/UMUT_BIRLIKTE_Mockup_03.webp" width="1600" height="1020" alt="BİRLİKTE kedi ve köpek ambalajları, nane yeşili stüdyo zemininde." loading="lazy"></div>
+        <div class="family-row-body">
+          <h2 id="birlikte-title" class="family-name">BİRLİKTE</h2>
+          <p class="family-line">Gönüllüler ve toplu destek için.</p>
+          <ul class="tags" aria-label="Ürün bilgileri"><li>Kuru Mama</li><li class="only-all">Kedi · 2 kg</li><li class="only-all">Köpek · 3 kg</li><li class="only-kedi">Kedi · 2 kg</li><li class="only-kopek">Köpek · 3 kg</li></ul>
+          <div class="variants">
+              <a class="variant only-kedi-or-all" href="{{root}}urunler/birlikte-kedi/">
+                <img src="{{root}}assets/img/brand/icon-kedi.svg" alt="" width="32" height="32">
+                <span class="v-txt"><span class="v-name">Kedi</span><span class="v-meta">Somonlu · 2 kg</span></span>
+                <span class="v-cta">Detayları Gör</span>
+              </a>
+              <a class="variant only-kopek-or-all" href="{{root}}urunler/birlikte-kopek/">
+                <img src="{{root}}assets/img/brand/icon-kopek.svg" alt="" width="32" height="32">
+                <span class="v-txt"><span class="v-name">Köpek</span><span class="v-meta">Somonlu · 3 kg</span></span>
+                <span class="v-cta">Detayları Gör</span>
+              </a>
+          </div>
+        </div>
+      </article>
+      </div>
+
+      <div class="commit-band">
+        <span class="pct">%20</span>
+        <p>Yıllık net kârımızın %20’sini ihtiyaç sahibi hayvanlara destek için ayırmayı taahhüt ediyoruz.</p>
+        <a class="btn btn-light" href="{{root}}etki-raporlari/">Etki Raporlarını İncele</a>
+      </div>
+      <p class="note-line">Bağış yapmak, ürün satın almaktan bağımsız ve isteğe bağlıdır.</p>
+    </div>
+  </section>
+
+  <section class="section retail-teaser" aria-labelledby="satis-title">
+    <div class="wrap teaser-grid">
+      <div class="teaser-media"><img src="{{root}}assets/img/applications/UMUT_Satis_Noktasi_Rev13_Edge_Refinement.webp" width="1440" height="960" alt="UMUT satış noktası stand tasarımı, market reyonları arasında." loading="lazy"></div>
+      <div>
+        <p class="eyebrow">Satış Noktaları</p>
+        <h2 id="satis-title">UMUT'u nerede bulabilirsin?</h2>
+        <p class="lead">UMUT ürünlerini daha erişilebilir kılmak için satış noktaları geliştirmeyi hedefliyoruz. Satış noktalarına ilişkin adresler henüz yayımlanmadı.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="{{root}}satis-noktalari/">Satış Noktalarını İncele</a>
+          <a class="btn btn-ghost" href="{{root}}gida-guvenligi/">Gıda Güvenliği</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>

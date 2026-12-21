@@ -1,0 +1,113 @@
+<!--
+title: UMUT | Elindeki UMUT hangisi?
+description: Elindeki UMUT ürününü tanı, ürün ailesini ve hayvan türünü seç; dilersen ayrıca destek ol.
+-->
+<main id="icerik">
+
+  <section class="qr-hero" aria-labelledby="qr-title">
+    <div class="wrap qr-hero-grid">
+      <div>
+        <h1 id="qr-title">Umudu paylaş.</h1>
+        <p class="lead">Elindeki ürün, sokak hayvanları için yeni bir umudun parçası. UMUT'u tanı, ürününü keşfet ve dilersen ayrıca destek ol.</p>
+        <div class="qr-actions">
+          <a class="btn btn-primary" href="{{root}}bagis/">Bağış Yap</a>
+          <div class="qr-secondary">
+            <a class="btn btn-outline" href="#urun-secici">Ürününü Tanı</a>
+            <a class="btn btn-ghost" href="{{root}}bagis-takibi/">Bağışını Takip Et</a>
+            <a class="btn btn-ghost" href="{{root}}">Ana Sayfa</a>
+          </div>
+        </div>
+      </div>
+      <div class="qr-hero-media">
+        <img src="{{root}}assets/img/products/family.webp" width="1200" height="771" alt="UMUT ürün ailesi: YANIMDA, PAYLAŞ ve BİRLİKTE ambalajları bir arada." fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="chooser-wrap" id="urun-secici" aria-labelledby="secici-title">
+    <div class="wrap">
+      <form class="chooser" id="product-chooser" action="#" onsubmit="return false">
+        <h2 id="secici-title">Elindeki UMUT hangisi?</h2>
+        <p class="lead">Ambalajındaki ürün ailesini ve hayvan türünü seç.</p>
+
+        <fieldset>
+          <legend>Ürün ailesi</legend>
+          <div class="opt-grid families">
+            <div class="opt">
+              <input type="radio" name="aile" id="aile-yanimda" value="yanimda">
+              <label for="aile-yanimda">
+                <span class="thumb"><img src="{{root}}assets/img/products/YANIMDA.webp" width="1200" height="800" alt="" loading="lazy"></span>
+                <span class="txt"><span class="name">YANIMDA</span><span class="desc">Günlük ve pratik paylaşım.</span><span class="weights">Yaş Mama · Kedi 100 g · Köpek 150 g</span></span>
+                <span class="check" aria-hidden="true">Seçildi</span>
+              </label>
+            </div>
+            <div class="opt">
+              <input type="radio" name="aile" id="aile-paylas" value="paylas">
+              <label for="aile-paylas">
+                <span class="thumb"><img src="{{root}}assets/img/products/PAYLAS.webp" width="1200" height="782" alt="" loading="lazy"></span>
+                <span class="txt"><span class="name">PAYLAŞ</span><span class="desc">Düzenli besleme için.</span><span class="weights">Kuru Mama · Kedi ve Köpek · 500 g</span></span>
+                <span class="check" aria-hidden="true">Seçildi</span>
+              </label>
+            </div>
+            <div class="opt">
+              <input type="radio" name="aile" id="aile-birlikte" value="birlikte">
+              <label for="aile-birlikte">
+                <span class="thumb"><img src="{{root}}assets/img/products/BIRLIKTE.webp" width="1200" height="765" alt="" loading="lazy"></span>
+                <span class="txt"><span class="name">BİRLİKTE</span><span class="desc">Gönüllüler ve toplu destek için.</span><span class="weights">Kuru Mama · Kedi 2 kg · Köpek 3 kg</span></span>
+                <span class="check" aria-hidden="true">Seçildi</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Hayvan türü</legend>
+          <div class="opt-grid species">
+            <div class="opt">
+              <input type="radio" name="tur" id="tur-kedi" value="kedi">
+              <label for="tur-kedi"><img src="{{root}}assets/img/brand/icon-kedi.svg" alt="" width="40" height="40"><span class="name">Kedi</span><span class="check" aria-hidden="true">Seçildi</span></label>
+            </div>
+            <div class="opt">
+              <input type="radio" name="tur" id="tur-kopek" value="kopek">
+              <label for="tur-kopek"><img src="{{root}}assets/img/brand/icon-kopek.svg" alt="" width="40" height="40"><span class="name">Köpek</span><span class="check" aria-hidden="true">Seçildi</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="result">
+          <p class="summary" id="chooser-summary" aria-live="polite">Önce ürün ailesini ve hayvan türünü seç.</p>
+          <a class="btn btn-primary" id="chooser-cta" role="link" tabindex="0" aria-disabled="true" aria-describedby="chooser-summary">Detayları Gör</a>
+        </div>
+      </form>
+
+      <div class="commit-band qr-commit">
+        <span class="pct">%20</span>
+        <p><span class="sub-label">Sosyal iş modelimiz</span>Yıllık net kârımızın %20’sini ihtiyaç sahibi hayvanlara destek için ayırmayı taahhüt ediyoruz.
+          <span class="sub">Bağış yapmak, ürün satın almaktan bağımsız ve isteğe bağlıdır.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="qr-info" aria-label="UMUT hakkında">
+    <div class="wrap qr-info-grid">
+      <div class="info-card mint">
+        <img src="{{root}}assets/img/brand/icon-gida-fazlasi.svg" alt="" width="64" height="64" loading="lazy">
+        <h2>Gıda fazlası, yeni bir umut.</h2>
+        <p>Tabak artıkları yerine, değerlendirmeye uygun temiz gıda fazlasını esas alıyoruz.</p>
+        <p><a class="text-link" href="{{root}}nasil-calisiyoruz/">Gıda Fazlasının Değerlendirilmesi</a></p>
+      </div>
+      <div class="info-card life-card">
+        <figure>
+          <div class="photo"><img src="{{root}}assets/img/real/02_dog_connection_frame.webp" width="1080" height="1920" loading="lazy" alt="Çimlerin üzerinde uzanan bir köpeğin başı sevgiyle okşanıyor." style="object-position:50% 28%"></div>
+          <figcaption>Proje sahibinin kişisel arşivinden.</figcaption>
+        </figure>
+        <div class="txt">
+          <h2>Onlar da yaşamın bir parçası.</h2>
+          <p>Bir öğün, bir ilgi, bir bakım. Sokak hayvanlarının yaşamını iyileştirmek için birlikte hareket edebiliriz.</p>
+          <a class="btn btn-primary" href="{{root}}bagis/">Bağış Yap</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>

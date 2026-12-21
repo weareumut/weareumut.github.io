@@ -1,0 +1,104 @@
+<!--
+title: Ürün şablonu (data/products.json ile üretilir)
+-->
+<main id="icerik">
+
+  <nav class="crumbs wrap" aria-label="Sayfa konumu">
+    <ol>
+      <li><a href="{{root}}">Ana Sayfa</a></li>
+      <li><a href="{{root}}urunler/">Ürünlerimiz</a></li>
+      <li><a href="{{root}}urunler/#{{family_slug}}">{{family}}</a></li>
+      <li aria-current="page">{{species}} · {{weight}}</li>
+    </ol>
+  </nav>
+
+  <section class="pdp" aria-labelledby="urun-title">
+    <div class="wrap pdp-grid">
+      <div class="pdp-media">
+        <figure class="pdp-label pdp-label--{{label_shape}}">
+          <img src="{{root}}assets/img/products/{{label_img}}" width="{{label_w}}" height="{{label_h}}" alt="{{family}} {{species}} {{type}} ambalajının ön yüz tasarımı, {{weight}}." fetchpriority="high">
+        </figure>
+        <figure class="pdp-family">
+          <img src="{{root}}assets/img/products/{{family_img}}" width="{{family_w}}" height="{{family_h}}" alt="{{family}} ürün ailesi ambalajları, nane yeşili stüdyo zemininde." loading="lazy">
+          <figcaption>{{family}} ürün ailesi · {{family_line}}</figcaption>
+        </figure>
+      </div>
+
+      <div class="pdp-info">
+        <p class="eyebrow">{{family}}</p>
+        <h1 id="urun-title" class="pdp-title">{{title}}<span class="pdp-weight">{{weight}}</span></h1>
+        <p class="lead">{{short}}</p>
+
+        <div class="species-switch" role="group" aria-label="Hayvan türü">
+          <a href="{{root}}urunler/{{kedi_href}}/" {{kedi_current}}><img src="{{root}}assets/img/brand/icon-kedi.svg" alt="" width="28" height="28">Kedi</a>
+          <a href="{{root}}urunler/{{kopek_href}}/" {{kopek_current}}><img src="{{root}}assets/img/brand/icon-kopek.svg" alt="" width="28" height="28">Köpek</a>
+        </div>
+
+        <div class="pdp-actions btn-row">
+          <a class="btn btn-primary" href="{{root}}satis-noktalari/">Satış Noktalarını İncele</a>
+          <a class="btn btn-outline" href="{{root}}bagis/">Bağış Yap</a>
+        </div>
+
+        <div class="commit-band commit-band--compact">
+          <span class="pct">%20</span>
+          <p>Yıllık net kârımızın %20’sini ihtiyaç sahibi hayvanlara destek için ayırmayı taahhüt ediyoruz.
+            <span class="sub">Bağış yapmak, ürün satın almaktan bağımsız ve isteğe bağlıdır.</span></p>
+        </div>
+
+        <div class="accordion">
+          <details open>
+            <summary>Ürün Özellikleri</summary>
+            <dl class="spec">
+              <div><dt>Hayvan türü</dt><dd>{{species}}</dd></div>
+              <div><dt>Mama türü</dt><dd>{{type}}</dd></div>
+              <div><dt>Lezzet</dt><dd>{{flavor}}</dd></div>
+              <div><dt>Net ağırlık</dt><dd>{{weight}}</dd></div>
+            </dl>
+          </details>
+          <details open>
+            <summary>Satış Noktaları</summary>
+            <p>Satış noktalarına ilişkin adresler henüz yayımlanmadı.</p>
+            <p><a class="text-link" href="{{root}}satis-noktalari/">Satış Noktalarını İncele</a></p>
+          </details>
+          <details>
+            <summary>İçindekiler</summary>
+            <p class="pending">İçerik bilgileri doğrulama sonrasında yayımlanacaktır.</p>
+          </details>
+          <details>
+            <summary>Besin Değerleri</summary>
+            <p class="pending">Formülasyonun besin değerleri ticari üretim öncesinde doğrulanacaktır.</p>
+          </details>
+          <details>
+            <summary>Besleme Önerisi</summary>
+            <p class="pending">Besleme bilgileri doğrulandıktan sonra yayımlanacaktır.</p>
+          </details>
+          <details>
+            <summary>Gıda Güvenliği</summary>
+            <p>Uygun gıda fazlasının seçimi, hijyen ve kalite kontrolü üretim modelinin temelidir.</p>
+            <p><a class="text-link" href="{{root}}gida-guvenligi/">Gıda Güvenliği</a></p>
+          </details>
+          <details>
+            <summary>Ambalaj ve Sürdürülebilirlik</summary>
+            <p>Ambalaj iadesi ve değerlendirme süreçlerine yönelik bir sistem tasarlanmıştır. Uygulama koşulları geliştirme aşamasındadır.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section others" aria-labelledby="diger-title">
+    <div class="wrap">
+      <div class="others-head">
+        <h2 id="diger-title">Diğer Ürünler</h2>
+        <div class="btn-row">
+          <a class="btn btn-outline" href="{{root}}etki-raporlari/">Etki Raporlarını İncele</a>
+          <a class="btn btn-primary" href="{{root}}bagis/">Bağış Yap</a>
+        </div>
+      </div>
+      <ul class="mini-grid">
+{{other_cards}}
+      </ul>
+    </div>
+  </section>
+
+</main>

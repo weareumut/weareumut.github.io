@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>{{extra_head}}
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#1B8442">
+<link rel="icon" href="{{root}}assets/img/brand/umut-symbol.svg" type="image/svg+xml">
+<link rel="preload" href="{{root}}assets/fonts/Nunito-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}assets/css/site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{root}}" aria-label="UMUT Ana Sayfa"><img src="{{root}}assets/img/brand/umut-logo.svg" alt="UMUT" width="132" height="25"></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-open="Menü" data-close="Kapat">Menü</button>
+    <nav class="site-nav" id="site-nav" aria-label="Ana menü">
+      <ul class="nav-list">
+        <li><a href="{{root}}hakkimizda/" data-nav="hakkimizda">UMUT'u Tanı</a></li>
+        <li><a href="{{root}}urunler/" data-nav="urunler">Ürünlerimiz</a></li>
+        <li><a href="{{root}}sosyal-etkimiz/" data-nav="sosyal-etkimiz">Sosyal Etkimiz</a></li>
+        <li><a href="{{root}}bize-katil/" data-nav="bize-katil">Bize Katıl</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a class="nav-track" href="{{root}}bagis-takibi/">Bağışını Takip Et</a>
+        <span class="lang" title="Dil: Türkçe"><span class="visually-hidden">Dil: </span>TR</span>
+        <a class="btn btn-primary" href="{{root}}bagis/">Bağış Yap</a>
+      </div>
+    </nav>
+  </div>
+</header>
+

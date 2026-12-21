@@ -89,4 +89,31 @@
     });
     update();
   }
+
+  /* Ürün listesi filtresi: Tümü / Kedi / Köpek (seçim URL'de ve oturumda korunur) */
+  var katalog = document.getElementById("katalog");
+  if (katalog) {
+    var status = document.getElementById("filtre-durum");
+    var labels = { tumu: "3 ürün ailesi · 6 ürün", kedi: "Kedi için 3 ürün", kopek: "Köpek için 3 ürün" };
+    var apply = function (val, push) {
+      if (!labels[val]) val = "tumu";
+      katalog.setAttribute("data-filter", val);
+      var r = document.getElementById("f-" + val);
+      if (r) r.checked = true;
+      if (status) status.textContent = labels[val];
+      try { sessionStorage.setItem("umut-tur", val); } catch (e) { /* yok say */ }
+      if (push && window.history && history.replaceState) {
+        var u = new URL(window.location.href);
+        if (val === "tumu") u.searchParams.delete("tur"); else u.searchParams.set("tur", val);
+        history.replaceState(null, "", u.pathname + u.search + u.hash);
+      }
+    };
+    var initial = null;
+    try { initial = new URL(window.location.href).searchParams.get("tur"); } catch (e) { /* yok say */ }
+    if (!initial) { try { initial = sessionStorage.getItem("umut-tur"); } catch (e) { /* yok say */ } }
+    apply(initial || "tumu", false);
+    document.getElementById("tur-filtre").addEventListener("change", function (e) {
+      if (e.target.name === "tur") apply(e.target.value, true);
+    });
+  }
 })();
