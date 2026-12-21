@@ -283,8 +283,9 @@ p { margin: 0 0 1em; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--green-deep); color: rgba(255, 255, 255, .88); padding-block: clamp(48px, 7vw, 80px) 32px; }
-.footer-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; }
-.footer-logo { display: inline-block; background: var(--white); border-radius: 18px; padding: 14px 20px; }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 32px 40px; }
+.footer-title { color: var(--beige); font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; margin: 6px 0 8px; }
+.footer-logo { display: inline-block; padding: 6px 0; }
 .footer-logo img { width: 140px; }
 .site-footer .slogan { color: var(--white); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 900; letter-spacing: -.02em; margin: 22px 0 8px; line-height: 1.15; }
 .site-footer p { max-width: 32em; }
@@ -292,7 +293,8 @@ p { margin: 0 0 1em; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--white); font-weight: 700; text-decoration: none; }
 .footer-links a:hover { text-decoration: underline; color: var(--beige); }
 .footer-bottom { border-top: 1px solid rgba(255, 255, 255, .16); margin-top: 40px; padding-top: 20px; font-size: .9rem; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
-@media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .footer-brand { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- QR page ---------- */
 .qr-hero { background: var(--white); padding-block: clamp(28px, 5vw, 64px) clamp(24px, 4vw, 48px); }
@@ -469,7 +471,7 @@ p { margin: 0 0 1em; }
 .family-list { display: grid; gap: 20px; }
 .family-row { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); background: var(--white); border: 1.5px solid var(--line); border-radius: var(--radius); overflow: hidden; scroll-margin-top: 96px; }
 .family-row:nth-child(even) .family-row-media { order: 2; }
-.family-row-media { background: var(--mint); }
+.family-row-media { background: var(--mint); overflow: hidden; }
 .family-row-media img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 2; }
 .family-row-body { padding: clamp(22px, 3.5vw, 44px); display: flex; flex-direction: column; justify-content: center; gap: 12px; }
 .family-name { font-size: clamp(1.8rem, 3vw, 2.4rem); letter-spacing: .04em; color: var(--green); margin: 0; }
@@ -991,3 +993,30 @@ figcaption { font-size: .85rem; color: #4d5f54; margin-top: 8px; }
 .statement div p + p { margin-top: .5em; font-size: 1rem; }
 .contact-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 @media (max-width: 560px) { .concept-pair { grid-template-columns: 1fr; } }
+
+/* Son tur: ana sayfa hiyerarşisi ve sadeleştirme */
+.family-grid--lead { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.family-card--lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); border-radius: var(--radius); }
+.family-card--lead .media { aspect-ratio: 3 / 2; }
+.family-card--lead .body { justify-content: center; padding: clamp(24px, 4vw, 48px); }
+.family-card--lead h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); }
+.family-card--lead p { font-size: 1.15rem; }
+.family-grid--lead .family-card { border-radius: var(--radius); }
+@media (max-width: 900px) { .family-grid--lead { grid-template-columns: 1fr; } .family-card--lead { grid-template-columns: 1fr; } }
+.commit-band--round { border-radius: var(--radius); margin-bottom: 24px; grid-template-columns: auto 1fr; }
+@media (max-width: 520px) { .commit-band--round { grid-template-columns: 1fr; } }
+.target-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 0; }
+@media (max-width: 1040px) { .target-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .target-grid--4 { grid-template-columns: 1fr; } }
+.donate-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+.donate-cta h2 { margin-bottom: .3em; }
+.donate-cta .lead { margin: 0; }
+.stages--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stages-sec h2 { color: var(--green-deep); margin-bottom: 24px; }
+@media (max-width: 960px) { .stages--3 { grid-template-columns: 1fr; } }
+.concept-pair--single { grid-template-columns: minmax(0, 720px); }
+.info-card img.ic-wide { width: 84px; height: 84px; margin: -14px 0 -14px -4px; }
+.org-card .src-tag { margin: 0 0 10px; }
+/* Ambalaj ölçeği: büyük boy BİRLİKTE (2–3 kg) ambalajları, 500 g PAYLAŞ’tan görsel olarak küçük görünmesin */
+img[src$="products/BIRLIKTE.webp"] { transform: scale(1.1); transform-origin: 50% 55%; }
+img[src$="products/PAYLAS.webp"] { transform: scale(.9); transform-origin: 50% 100%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }

@@ -147,96 +147,10 @@
       if (e.target.name === "tur") apply(e.target.value, true);
     });
   }
-  var indexLinks = !!document.documentElement.getAttribute("data-index-links");
-  var store = {
-    get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
-    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* depolama kapalı olabilir */ } }
-  };
 
-  /* Bağış yolculuğu: tercih yalnız bu sekmenin oturumunda tutulur; kişisel veri yok, URL'ye yazılmaz */
-  var DESTEK = {
-    beslenme: { ad: "Beslenme Desteği", ikon: "icon-mama.svg" },
-    tedavi:   { ad: "Tedavi ve Bakım",  ikon: "icon-tedavi.svg" },
-    acil:     { ad: "Acil Destek",      ikon: "icon-barinak.svg" },
-    genel:    { ad: "Genel Destek",     ikon: "icon-bagis.svg" }
-  };
-  /* Dış bağış bağlantısı (Animals Australia, proje sahibince onaylı) HTML'de düz bağlantıdır:
+  /* Bağış: dış bağış bağlantısı (Animals Australia, proje sahibince onaylı) HTML'de düz bağlantıdır;
      JS gerektirmeden yeni sekmede açılır. UMUT ödeme almaz; dönüş ödeme onayı değildir. */
 
-  var form = document.getElementById("destek-form");
-  if (form) {
-    var next = document.getElementById("destek-devam");
-    var hintEl = document.getElementById("destek-ipucu");
-    next.disabled = false; // JS yokken düğme kapalı kalır
-    var chosen = function () { return form.querySelector('input[name="destek"]:checked'); };
-    var sync = function () {
-      var c = chosen();
-      if (c) { next.removeAttribute("aria-disabled"); hintEl.classList.remove("is-alert"); store.set("umut-destek", c.value); }
-      else next.setAttribute("aria-disabled", "true");
-      hintEl.hidden = !!c;
-    };
-    var saved = store.get("umut-destek");
-    if (saved && DESTEK[saved]) { var r = document.getElementById("d-" + saved); if (r) r.checked = true; }
-    form.addEventListener("change", sync);
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var c = chosen();
-      if (!c) {
-        hintEl.hidden = false;
-        hintEl.classList.add("is-alert");
-        form.querySelector('input[name="destek"]').focus();
-        return;
-      }
-      store.set("umut-destek", c.value);
-      window.location.href = form.getAttribute("action") + (indexLinks ? "index.html" : "");
-    });
-    sync();
-  }
-
-  var ozet = document.getElementById("tercih-ozet");
-  if (ozet) {
-    var key = store.get("umut-destek");
-    var d = key && DESTEK[key];
-    if (d) {
-      document.getElementById("tercih-ad").textContent = d.ad;
-      var ik = document.getElementById("tercih-ikon");
-      ik.setAttribute("src", ik.getAttribute("src").replace(/icon-[a-z-]+\.svg$/, d.ikon));
-      ozet.setAttribute("data-state", "chosen");
-    }
-  }
-
-  /* Etki Raporları: tek ortak arşiv, destek türü filtresi (?alan=) */
-  var arsiv = document.getElementById("arsiv");
-  if (arsiv) {
-    var empty = document.getElementById("bos-durum");
-    var cards = arsiv.querySelectorAll(".report-card");
-    var ALANLAR = ["tumu", "beslenme", "tedavi", "acil"];
-    var applyAlan = function (val, push) {
-      if (ALANLAR.indexOf(val) < 0) val = "tumu";
-      arsiv.setAttribute("data-filter", val);
-      var rb = document.getElementById("a-" + val);
-      if (rb) rb.checked = true;
-      var shown = 0;
-      cards.forEach(function (c) {
-        var ok = val === "tumu" || (" " + c.getAttribute("data-alan") + " ").indexOf(" " + val + " ") > -1;
-        c.hidden = !ok; if (ok) shown++;
-      });
-      empty.hidden = shown > 0;
-      if (push && window.history && history.replaceState) {
-        try {
-          var u = new URL(window.location.href);
-          if (val === "tumu") u.searchParams.delete("alan"); else u.searchParams.set("alan", val);
-          history.replaceState(null, "", u.pathname + u.search + u.hash);
-        } catch (e) { /* yok say */ }
-      }
-    };
-    var ilk = null;
-    try { ilk = new URL(window.location.href).searchParams.get("alan"); } catch (e) { /* yok say */ }
-    applyAlan(ilk || "tumu", false);
-    document.getElementById("alan-filtre").addEventListener("change", function (e) {
-      if (e.target.name === "alan") applyAlan(e.target.value, true);
-    });
-  }
   /* Formlar: alan doğrulaması ve durumlar. Veri gönderilmez, saklanmaz; fotoğraf yalnız yerel önizlemedir. */
   var MSG = {
     required: "Lütfen bu alanı doldur.",

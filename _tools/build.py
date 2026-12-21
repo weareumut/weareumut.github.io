@@ -47,6 +47,14 @@ def page(out_rel, meta, body, lang, preview):
     extra = ""
     if meta.get("noindex"):
         extra += '\n<meta name="robots" content="noindex">'
+    if meta.get("redirect"):
+        # Eski adresler korunur: içeriği taşınan sayfa yeni yerine yönlendirir
+        tgt = meta["redirect"]
+        if preview:
+            path, _, frag = tgt.partition("#")
+            tgt = path + ("index.html" if path.endswith("/") else "") + (("#" + frag) if frag else "")
+        extra += '\n<meta http-equiv="refresh" content="0; url=%s%s">' % (root, tgt)
+        extra += '\n<link rel="canonical" href="%s%s">' % (SITE_URL, meta["redirect"])
     if not preview and not meta.get("noindex"):
         url = SITE_URL + (out_rel[:-len("index.html")] if out_rel.endswith("index.html") else out_rel)
         extra += '\n<link rel="canonical" href="%s">' % url
@@ -115,44 +123,6 @@ def products_pages(lang):
         meta = {"title": f'UMUT | {p["family"]} — {p["title"]}', "description": p["short"], "nav": "urunler"}
         yield f'urunler/{p["slug"]}/index.html', meta, body
 
-ALAN = {"beslenme": "Beslenme", "tedavi": "Tedavi ve Bakım", "acil": "Acil Destek"}
-KAYNAK = {"dis": "Dış Kuruluş Raporu"}
-MISSING = "Bu bilgi kaynak raporda belirtilmemiştir."
-EXT_NOTE = ("Bu çalışma, belirtilen dış kuruluşun raporuna dayanmaktadır; "
-            "UMUT’a ait gerçekleşmiş bir bağış veya saha faaliyeti değildir.")
-
-def report_cards():
-    """Etki Raporları ortak arşivi: yalnız _src/data/reports.json içindeki doğrulanmış kayıtlar."""
-    path = os.path.join(SRC, "data/reports.json")
-    items = json.loads(read(path)).get("reports", []) if os.path.exists(path) else []
-    e = lambda v: html.escape(str(v), quote=True)
-    miss = '<span class="missing">' + MISSING + '</span>'
-    cards = []
-    for r in items:
-        def val(k):
-            return e(r[k]) if r.get(k) else miss
-        def link(k, label):
-            if not r.get(k):
-                return miss
-            return '<a class="text-link" href="%s" target="_blank" rel="noopener">%s</a>' % (e(r[k]), label)
-        alan = r.get("alan") or []
-        alan = [alan] if isinstance(alan, str) else alan
-        alan = [a for a in alan if a in ALAN]
-        rows = [("Bölge", val("bolge")), ("Destek Türü", e(" · ".join(ALAN[a] for a in alan)) if alan else miss),
-                ("Faaliyet Tarihi", val("faaliyet_tarihi")), ("Rapor Tarihi", val("rapor_tarihi")),
-                ("Durum", val("durum")), ("Ayrılan Bütçe", val("butce")), ("Harcama Detayları", val("harcama")),
-                ("Saha Görselleri", val("gorseller")), ("Faaliyet Raporu", link("rapor_url", "Faaliyet Raporu")),
-                ("Kaynak", link("kaynak_url", "Kaynak Raporu İncele"))]
-        dl = "".join("<div><dt>%s</dt><dd>%s</dd></div>" % (k, v) for k, v in rows)
-        src = e(KAYNAK.get(r.get("kaynak_turu"), "")) + ((" · " + e(r["kurulus"])) if r.get("kurulus") else "")
-        note = '<p class="ext-note">%s</p>' % EXT_NOTE if r.get("kaynak_turu") == "dis" else ""
-        cards.append('        <article class="report-card" data-alan="%s">\n'
-                     '          <p class="src-tag">%s</p>\n          <h2>%s</h2>\n%s'
-                     '          <dl class="spec report-spec">%s</dl>\n          %s\n        </article>'
-                     % (e(" ".join(alan)), src, e(r.get("baslik", "")),
-                        ('          <p class="report-sum">%s</p>\n' % e(r["ozet"])) if r.get("ozet") else "", dl, note))
-    return "\n".join(cards), ("" if not cards else " hidden")
-
 def build(out_dir, preview=False):
     written = []
     for lang, conf in LANGS.items():
@@ -164,9 +134,6 @@ def build(out_dir, preview=False):
                     continue
                 rel = os.path.relpath(os.path.join(dp, fn), base).replace(os.sep, "/")
                 meta, body = parse(read(os.path.join(dp, fn)))
-                if "{{report_cards}}" in body:
-                    cards, hidden = report_cards()
-                    body = body.replace("{{report_cards}}", cards).replace("{{empty_hidden}}", hidden)
                 jobs.append((conf["prefix"] + rel, meta, body))
         if os.path.exists(os.path.join(base, "_product.html")):
             for rel, meta, body in products_pages(lang):
