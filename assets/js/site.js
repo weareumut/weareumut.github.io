@@ -151,6 +151,27 @@
   /* Bağış: dış bağış bağlantısı (Animals Australia, proje sahibince onaylı) HTML'de düz bağlantıdır;
      JS gerektirmeden yeni sekmede açılır. UMUT ödeme almaz; dönüş ödeme onayı değildir. */
 
+  /* Destek tercihi: yalnız oturumda; hiçbir kuruluşa aktarılmaz. */
+  document.querySelectorAll("[data-support-preferences]").forEach(function (box) {
+    var area = box.querySelector('[data-pref="area"]');
+    var region = box.querySelector('[data-pref="region"]');
+    var summary = box.querySelector(".preference-summary");
+    try {
+      var saved = JSON.parse(sessionStorage.getItem("umut-support-preference") || "null");
+      if (saved) [area, region].forEach(function (el) {
+        var val = saved[el.dataset.pref];
+        if (Array.from(el.options).some(function (o) { return o.value === val; })) el.value = val;
+      });
+    } catch (e) { /* depolama yoksa yalnız sayfada kalır */ }
+    var update = function () {
+      summary.textContent = "Seçimin: " + area.options[area.selectedIndex].text + " · " + region.options[region.selectedIndex].text;
+      try { sessionStorage.setItem("umut-support-preference", JSON.stringify({area:area.value,region:region.value})); } catch(e) {}
+    };
+    box.addEventListener("change", update);
+    box.hidden = false;
+    update();
+  });
+
   /* Formlar: alan doğrulaması ve durumlar. Veri gönderilmez, saklanmaz; fotoğraf yalnız yerel önizlemedir. */
   var MSG = {
     required: "Lütfen bu alanı doldur.",
