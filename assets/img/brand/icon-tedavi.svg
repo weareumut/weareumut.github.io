@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1115.42 311.44 101.12 101.12"><defs><style>
+      .cls-1 {
+        letter-spacing: -.08em;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8 {
+        isolation: isolate;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-9, .cls-7, .cls-10, .cls-8 {
+        fill: #1b8442;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-6, .cls-7, .cls-8 {
+        font-family: Nunito-ExtraBold, Nunito;
+        font-variation-settings: 'wght' 800;
+        font-weight: 700;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-7, .cls-8 {
+        font-size: 22px;
+      }
+
+      .cls-3 {
+        letter-spacing: -.08em;
+      }
+
+      .cls-11, .cls-12, .cls-6 {
+        fill: #fff;
+      }
+
+      .cls-12, .cls-9 {
+        fill-rule: evenodd;
+      }
+
+      .cls-13 {
+        fill: #fdfeff;
+      }
+
+      .cls-5 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-6 {
+        font-size: 46px;
+      }
+
+      .cls-7 {
+        letter-spacing: .02em;
+      }
+
+      .cls-14 {
+        fill: #f4ebcb;
+      }
+
+      .cls-8 {
+        letter-spacing: .03em;
+      }
+    </style></defs><g id="Icon_Tedavi" data-name="Icon Tedavi">
+      <path class="cls-9" d="M1147.53,333.05v-6.16c0-7.39,4.1-11.08,12.31-11.08h12.31c8.21,0,12.31,3.69,12.31,11.08v6.16h12.31c10.68,0,16.02,5.75,16.02,17.25v38.19c0,13.14-6.57,19.71-19.71,19.71h-54.21c-13.14,0-19.71-6.57-19.71-19.71v-38.19c0-11.49,5.33-17.25,16.02-17.25h12.33,0Z"></path>
+      <path class="cls-12" d="M1156.16,333.05h19.71v-4.92c0-2.47-1.23-3.69-3.69-3.69h-12.31c-2.47,0-3.69,1.23-3.69,3.69v4.92h-.01Z"></path>
+      <path class="cls-12" d="M1160.12,353.55c0-2.75,1.38-4.13,4.13-4.13h2.07c2.75,0,4.13,1.38,4.13,4.13v8.25h8.25c2.75,0,4.13,1.38,4.13,4.13v2.07c0,2.75-1.38,4.13-4.13,4.13h-8.25v8.25c0,2.75-1.38,4.13-4.13,4.13h-2.07c-2.75,0-4.13-1.38-4.13-4.13v-8.25h-8.25c-2.75,0-4.13-1.38-4.13-4.13v-2.07c0-2.75,1.38-4.13,4.13-4.13h8.25v-8.25Z"></path>
+    </g></svg>

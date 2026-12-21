@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="367.51 907.5 132.99 132.99"><defs><style>
+      .cls-1 {
+        letter-spacing: -.08em;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8 {
+        isolation: isolate;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-9, .cls-7, .cls-10, .cls-8 {
+        fill: #1b8442;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-6, .cls-7, .cls-8 {
+        font-family: Nunito-ExtraBold, Nunito;
+        font-variation-settings: 'wght' 800;
+        font-weight: 700;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-7, .cls-8 {
+        font-size: 22px;
+      }
+
+      .cls-3 {
+        letter-spacing: -.08em;
+      }
+
+      .cls-11, .cls-12, .cls-6 {
+        fill: #fff;
+      }
+
+      .cls-12, .cls-9 {
+        fill-rule: evenodd;
+      }
+
+      .cls-13 {
+        fill: #fdfeff;
+      }
+
+      .cls-5 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-6 {
+        font-size: 46px;
+      }
+
+      .cls-7 {
+        letter-spacing: .02em;
+      }
+
+      .cls-14 {
+        fill: #f4ebcb;
+      }
+
+      .cls-8 {
+        letter-spacing: .03em;
+      }
+    </style></defs><g id="Icon_Belgeleme" data-name="Icon Belgeleme">
+      <rect class="cls-10" x="402.72" y="912.43" width="62.57" height="123.14" rx="14.34" ry="14.34"></rect>
+      <circle class="cls-13" cx="415.85" cy="927.34" r="5.57"></circle>
+      <path class="cls-12" d="M410.78,958.07c0-3.31,1.6-4.97,4.83-4.97h36.49c3.02,0,4.54,1.8,4.54,5.4v30.53c0,3.22-1.66,4.83-4.97,4.83h-35.93c-3.31,0-4.97-1.6-4.97-4.83v-30.96h0Z"></path>
+      <path class="cls-10" d="M443.95,984.55h-5.69c-.31,0-.53-.07-.62-.23-.14-.2-.06-.5-.03-.58.18-.62,1.42-6.65-.5-9.26-.75-1.04-2.04-1.56-3.14-1.58-1.12-.01-2.46.5-3.24,1.56,0,0-1.97,2.67-.68,9.33.01.09.09.37-.09.55-.1.11-.27.18-.51.18h-5.59c-.47,0-.7-.24-.7-.74l.04-10.66c0-.57-.24-.85-.74-.85h-1.8c-.82,0-.88-.24-.14-.74l12.65-7.87c.5-.34.98-.34,1.48-.03l12.82,7.91c.74.5.67.74-.21.74h-1.96c-.45-.01-.68.27-.68.82v10.66s.07.34-.17.57c-.21.2-.47.17-.51.17v.03Z"></path>
+    </g></svg>

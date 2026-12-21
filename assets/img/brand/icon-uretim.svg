@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1114.41 922.4 103.21 103.21"><defs><style>
+      .cls-1 {
+        letter-spacing: -.08em;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8 {
+        isolation: isolate;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-9, .cls-7, .cls-10, .cls-8 {
+        fill: #1b8442;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-6, .cls-7, .cls-8 {
+        font-family: Nunito-ExtraBold, Nunito;
+        font-variation-settings: 'wght' 800;
+        font-weight: 700;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-7, .cls-8 {
+        font-size: 22px;
+      }
+
+      .cls-3 {
+        letter-spacing: -.08em;
+      }
+
+      .cls-11, .cls-12, .cls-6 {
+        fill: #fff;
+      }
+
+      .cls-12, .cls-9 {
+        fill-rule: evenodd;
+      }
+
+      .cls-13 {
+        fill: #fdfeff;
+      }
+
+      .cls-5 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-6 {
+        font-size: 46px;
+      }
+
+      .cls-7 {
+        letter-spacing: .02em;
+      }
+
+      .cls-14 {
+        fill: #f4ebcb;
+      }
+
+      .cls-8 {
+        letter-spacing: .03em;
+      }
+    </style></defs><g id="Icon_Uretim" data-name="Icon Uretim">
+      <g id="Uretim_simge" data-name="Uretim simge">
+        <path class="cls-9" d="M1118.23,1011.72v-40.23c0-3.36,1.67-5.87,5.03-7.54l26.4-15.09c4.19-2.51,6.29-1.67,6.29,2.51v15.09l25.14-13.83c4.19-2.51,6.29-1.67,6.29,2.51v13.83h6.29l2.51-35.2c0-3.36,2.1-5.03,6.29-5.03h6.29c3.36,0,5.03,2.1,5.03,6.29v75.43c0,5.87-2.93,8.8-8.8,8.8h-77.95c-5.87,0-8.8-2.51-8.8-7.54ZM1132.06,985.31c-2.51,0-3.77,1.26-3.77,3.77v10.06c0,2.51,1.26,3.77,3.77,3.77h10.06c2.51,0,3.77-1.26,3.77-3.77v-10.06c0-2.51-1.26-3.77-3.77-3.77h-10.06ZM1158.46,984.06c-2.51,0-3.77,1.67-3.77,5.03v10.06c0,2.51,1.26,3.77,3.77,3.77h10.06c2.51,0,3.77-1.26,3.77-3.77v-10.06c0-3.36-1.26-5.03-3.77-5.03h-10.06ZM1184.86,985.31c-2.51,0-3.77,1.26-3.77,3.77v10.06c0,2.51,1.26,3.77,3.77,3.77h10.06c2.51,0,3.77-1.26,3.77-3.77v-10.06c0-2.51-1.26-3.77-3.77-3.77h-10.06Z"></path>
+      </g>
+    </g></svg>

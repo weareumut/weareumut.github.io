@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1115.78 617.78 100.44 100.44"><defs><style>
+      .cls-1 {
+        letter-spacing: -.08em;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8 {
+        isolation: isolate;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-9, .cls-7, .cls-10, .cls-8 {
+        fill: #1b8442;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-6, .cls-7, .cls-8 {
+        font-family: Nunito-ExtraBold, Nunito;
+        font-variation-settings: 'wght' 800;
+        font-weight: 700;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-7, .cls-8 {
+        font-size: 22px;
+      }
+
+      .cls-3 {
+        letter-spacing: -.08em;
+      }
+
+      .cls-11, .cls-12, .cls-6 {
+        fill: #fff;
+      }
+
+      .cls-12, .cls-9 {
+        fill-rule: evenodd;
+      }
+
+      .cls-13 {
+        fill: #fdfeff;
+      }
+
+      .cls-5 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-6 {
+        font-size: 46px;
+      }
+
+      .cls-7 {
+        letter-spacing: .02em;
+      }
+
+      .cls-14 {
+        fill: #f4ebcb;
+      }
+
+      .cls-8 {
+        letter-spacing: .03em;
+      }
+    </style></defs><g id="Icon_Onaylandi" data-name="Icon Onaylandi">
+      <path class="cls-9" d="M1166,621.5c25.57,0,46.5,20.93,46.5,46.5s-20.93,46.5-46.5,46.5-46.5-20.93-46.5-46.5,20.93-46.5,46.5-46.5Z"></path>
+      <path class="cls-12" d="M1141.58,665.67c-3.11,2.33-3.11,5.03,0,8.14l13.95,13.95c3.11,3.11,6.2,3.11,9.3,0l26.74-29.07c3.11-3.87,2.72-6.98-1.16-9.3-2.33-1.55-5.03-.78-8.14,2.33l-22.09,24.41-10.46-10.46c-3.11-3.11-5.81-3.11-8.14,0h0Z"></path>
+    </g></svg>

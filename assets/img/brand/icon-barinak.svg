@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="132.22 610.22 115.59 115.59"><defs><style>
+      .cls-1 {
+        letter-spacing: -.08em;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8 {
+        isolation: isolate;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-9, .cls-7, .cls-10, .cls-8 {
+        fill: #1b8442;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-6, .cls-7, .cls-8 {
+        font-family: Nunito-ExtraBold, Nunito;
+        font-variation-settings: 'wght' 800;
+        font-weight: 700;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-5, .cls-7, .cls-8 {
+        font-size: 22px;
+      }
+
+      .cls-3 {
+        letter-spacing: -.08em;
+      }
+
+      .cls-11, .cls-12, .cls-6 {
+        fill: #fff;
+      }
+
+      .cls-12, .cls-9 {
+        fill-rule: evenodd;
+      }
+
+      .cls-13 {
+        fill: #fdfeff;
+      }
+
+      .cls-5 {
+        letter-spacing: -.02em;
+      }
+
+      .cls-6 {
+        font-size: 46px;
+      }
+
+      .cls-7 {
+        letter-spacing: .02em;
+      }
+
+      .cls-14 {
+        fill: #f4ebcb;
+      }
+
+      .cls-8 {
+        letter-spacing: .03em;
+      }
+    </style></defs><g id="Icon_Barinak" data-name="Icon Barinak">
+      <path class="cls-10" d="M228.11,708.39h-21.77c-1.19,0-1.98-.28-2.38-.84-.56-.78-.2-1.89-.11-2.21.69-2.4,5.43-25.43-1.9-35.42-2.9-3.96-7.81-6-12.02-6.05-4.29-.06-9.41,1.93-12.4,5.99,0,0-7.53,10.24-2.58,35.72.06.32.29,1.42-.31,2.14-.37.45-1.03.68-1.96.68h-21.42c-1.78,0-2.66-.94-2.66-2.82l.17-40.81c0-2.17-.94-3.25-2.83-3.25h-6.91c-3.17,0-3.37-.94-.57-2.81l48.4-30.1c1.89-1.28,3.77-1.33,5.67-.11l49.08,30.27c2.8,1.89,2.53,2.83-.79,2.83l-7.48-.08c-1.73,0-2.61,1.09-2.61,3.25l.08,40.81c.01.1.18,1.33-.74,2.19-.79.75-1.8.66-1.95.63h0Z"></path>
+    </g></svg>
