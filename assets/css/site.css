@@ -92,6 +92,11 @@ p { margin: 0 0 1em; }
 .header-inner { display: flex; align-items: center; gap: 24px; min-height: 76px; }
 .brand { display: inline-flex; flex: none; padding-block: 8px; }
 .brand img { width: 132px; height: auto; }
+.header-hand { display: none; }
+@media (min-width:1320px) {
+  .header-hand { display: flex; flex: 1 1 32px; min-width: 32px; align-self: stretch; align-items: flex-start; justify-content: center; pointer-events: none; }
+  .header-hand img { width: 32px; height: 62px; object-fit: contain; object-position: top center; }
+}
 .nav-toggle { display: none; }
 .site-nav { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
 .nav-list { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
@@ -1069,19 +1074,22 @@ img[src$="products/PAYLAS.webp"] { transform: scale(.73); transform-origin: 50% 
 .model-flow li:not(:last-child)::after { content: "↓"; position: absolute; bottom: -13px; color: var(--green); font-weight: 900; font-size: 1.2rem; }
 .model-flow li:last-child { padding-bottom: 0; }
 .model-flow li img { width: 52px; height: 52px; object-fit: contain; }
-.model-card--trade > .btn { margin-top: auto; }
+
 .model-pct { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); width: 100%; padding: 12px 0; margin-bottom: 14px; }
 .model-pct strong { display: block; font-size: clamp(3rem,7vw,5rem); line-height: 1; color: var(--green); font-weight: 900; }
 .model-pct p { font-size: .96rem; margin: 8px auto 0; max-width: 26rem; }
 .model-services { list-style: none; display: grid; text-align: start; gap: 9px; padding: 0; margin: 0 0 20px; }
 .model-services li { display: flex; align-items: center; gap: 12px; font-weight: 800; }
 .model-services img { width: 36px; height: 36px; object-fit: contain; flex: 0 0 36px; }
-.model-actions { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: auto; }
+.model-actions { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: auto; min-height: 48px; }
+.model-actions .btn { min-height: 48px; }
+@media (min-width:701px) and (max-width:1000px) { .model-card--impact .model-actions { flex-direction: column-reverse; } }
 .btn-heart { filter: brightness(0) invert(1); width: 22px; height: 22px; }
-.model-note { font-size: .83rem; margin: 14px 0 0; color: var(--ink-soft); }
+.model-note { font-size: .83rem; margin: 0 0 20px; color: var(--ink-soft); }
 .social-intro { padding-block: clamp(32px,5vw,64px); }
 .social-intro h1 { font-size: clamp(2rem,4vw,3.25rem); }
 .social-intro .lead { margin-bottom: 0; }
+.social-intro + .target-sec { padding-top: clamp(24px,4vw,48px); }
 .volunteer-form .form-intro h1 { font-size: clamp(2rem,4vw,3.25rem); margin-bottom: 0; }
 .volunteer-form .form-intro p { margin: 0; }
 .stages--journey .btn { margin-top: auto; }
@@ -1089,4 +1097,4 @@ img[src$="products/PAYLAS.webp"] { transform: scale(.73); transform-origin: 50% 
 @media (max-width: 700px) { .model-columns { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .stages--journey .btn { grid-column: 2; justify-self: start; } }
 
-.model-pct .model-question { font-weight: 800; margin: 0 0 6px; color: var(--green-text); }
+
