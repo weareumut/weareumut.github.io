@@ -59,7 +59,7 @@
         strong.textContent = p.family + " · " + p.species;
         summary.appendChild(strong);
         summary.appendChild(document.createTextNode(" — " + p.type + ", " + p.flavor + ", " + p.weight));
-        cta.setAttribute("href", "../urunler/" + key + "/");
+        cta.setAttribute("href", "../urunler/" + key + "/" + (document.documentElement.getAttribute("data-index-links") ? "index.html" : ""));
         cta.removeAttribute("aria-disabled");
       } else {
         summary.textContent = hint;
@@ -103,9 +103,11 @@
       if (status) status.textContent = labels[val];
       try { sessionStorage.setItem("umut-tur", val); } catch (e) { /* yok say */ }
       if (push && window.history && history.replaceState) {
-        var u = new URL(window.location.href);
-        if (val === "tumu") u.searchParams.delete("tur"); else u.searchParams.set("tur", val);
-        history.replaceState(null, "", u.pathname + u.search + u.hash);
+        try {
+          var u = new URL(window.location.href);
+          if (val === "tumu") u.searchParams.delete("tur"); else u.searchParams.set("tur", val);
+          history.replaceState(null, "", u.pathname + u.search + u.hash);
+        } catch (e) { /* bazı ortamlarda adres değiştirilemez */ }
       }
     };
     var initial = null;

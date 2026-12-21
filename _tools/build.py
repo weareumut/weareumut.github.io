@@ -46,6 +46,7 @@ def page(out_rel, meta, body, lang, preview):
     if meta.get("noindex"):
         extra += '\n<meta name="robots" content="noindex">'
     if preview:
+        extra += '\n<script>document.documentElement.setAttribute("data-index-links","1")</script>'
         extra += '\n<meta name="claude:search" content="UMUT web sitesinin inceleme önizlemesi: sokak hayvanları için mama ürünleri, %20 sosyal taahhüt, gıda güvenliği ve bağış yolculuğu. Beyaz, bej ve yeşil kurumsal renklerle Türkçe arayüz.">'
     ctx = {"root": root, "title": html.escape(meta.get("title", "UMUT"), quote=True),
            "description": html.escape(meta.get("description", ""), quote=True),
