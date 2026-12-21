@@ -388,3 +388,56 @@ p { margin: 0 0 1em; }
   .impact-card .photo { flex: none; aspect-ratio: 4 / 3; min-height: 0; }
 }
 .campaign-panel h2 { max-width: none; padding-inline-end: calc(9% + clamp(44px, 6vw, 72px)); }
+
+/* ---------- Tur 3 ---------- */
+/* Tıklanabilir aile kartları */
+.family-card { position: relative; transition: box-shadow .2s, transform .2s; }
+.card-link { color: inherit; text-decoration: none; }
+.card-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.family-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.family-card:hover .card-link { text-decoration: underline; text-underline-offset: .2em; }
+.family-card:focus-within { outline: 3px solid var(--green); outline-offset: 3px; }
+.card-link:focus-visible { outline: none; }
+
+/* Acil Destek: fotoğraf yerine onaylı ikon */
+.impact-card .photo.icon-panel { display: grid; place-items: center; background: var(--mint); }
+.impact-card .photo.icon-panel img { width: 34%; height: auto; object-fit: contain; }
+
+/* QR: ağırlıklar ve %20 etiketi */
+.opt .weights { font-size: .85rem; font-weight: 800; color: var(--green-deep); padding-inline: 4px; line-height: 1.35; }
+.sub-label { display: block; font-size: .85rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--beige); margin-bottom: 4px; }
+
+@media (max-width: 760px) {
+  .qr-hero { padding-block: 16px 20px; }
+  .qr-hero-media img { aspect-ratio: 2 / 1; object-position: 50% 45%; }
+  .qr-hero h1 { font-size: 2.3rem; margin-bottom: .3em; }
+  .qr-hero .lead { font-size: 1rem; margin-bottom: 1em; }
+  .chooser-wrap { padding-block: 16px 40px; }
+  .chooser { padding: 22px 18px; }
+}
+@media (max-width: 640px) {
+  .families .opt label { align-items: stretch; }
+  .families .opt .thumb { width: 44%; max-width: 168px; aspect-ratio: 4 / 3; }
+  .families .opt .txt { justify-content: center; padding-inline-end: 8px; }
+  .families .check { top: 14px; transform: none; inset-inline-start: 14px; inset-inline-end: auto; }
+}
+@media (max-width: 360px) {
+  .families .opt .thumb { width: 40%; }
+  .opt-grid.species { grid-template-columns: 1fr; }
+}
+
+/* Hero seçeneği B: kampanya filminden kare */
+.hero--b .hero-media img { aspect-ratio: 4 / 5; object-position: 50% 8%; }
+.hero--b .hero-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+@media (max-width: 860px) { .hero--b .hero-grid { grid-template-columns: 1fr; } .hero--b .hero-media img { aspect-ratio: 4 / 5; object-position: 50% 8%; } }
+.opt label, .opt .txt { min-width: 0; }
+.opt .desc, .opt .weights { overflow-wrap: anywhere; }
+@media (max-width: 374px) {
+  .families .opt label { flex-direction: column; }
+  .families .opt .thumb { width: 100%; max-width: none; aspect-ratio: 16 / 9; }
+  .families .opt .txt { padding: 0 6px 4px; }
+}
+/* Kontrast: yeşil zeminde küçük metin tam beyaz; açık zeminde işlevsel yeşil */
+.sub-label, .journey .n { color: var(--white); }
+.campaign-panel p, .donate .lead, .donate-foot p { color: var(--white); }
+.opt .name { color: var(--green-text); }
