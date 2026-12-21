@@ -1,0 +1,70 @@
+<!--
+title: UMUT | İş Birliği Yap
+description: Satış noktaları, gıda tedarikçileri, veteriner hekimler ve ilgili kurumlarla sürdürülebilir iş birliği modelleri geliştirmeyi hedefliyoruz.
+nav: bize-katil
+sub: isbirligi
+-->
+<main id="icerik">
+{{subnav:katil}}
+
+  <section class="page-hero page-hero--beige" aria-labelledby="ib-title">
+    <div class="wrap page-hero-grid">
+      <div>
+        <p class="eyebrow">İş Birliği Yap</p>
+        <h1 id="ib-title">Uzun vadeli bir dayanışma için.</h1>
+        <p class="lead">Satış noktaları, gıda tedarikçileri, veteriner hekimler ve ilgili kurumlarla sürdürülebilir iş birliği modelleri geliştirmeyi hedefliyoruz.</p>
+      </div>
+      <figure class="page-hero-media">
+        <img src="{{root}}assets/img/applications/UMUT_Satis_Noktasi_Rev13_Edge_Refinement.webp" width="1440" height="960" alt="UMUT satış noktası standı, market reyonları arasında genel görünüm." fetchpriority="high">
+        <figcaption>UMUT satış noktası tasarımı.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section form-sec" aria-labelledby="ib-form-title">
+    <div class="wrap form-grid">
+      <aside class="form-intro">
+        <figure class="side-figure">
+          <img src="{{root}}assets/img/applications/UMUT_Satis_Noktasi_Rev13_Detail.webp" width="616" height="1080" alt="UMUT satış noktası standının yakın görünümü; raflarda YANIMDA, PAYLAŞ ve BİRLİKTE ambalajları." loading="lazy">
+          <figcaption>UMUT satış noktası tasarımı.</figcaption>
+        </figure>
+        <div class="cross-link">
+          <h2>Değerlendirilebilecek gıda fazlan mı var?</h2>
+          <p>Kurumların değerlendirmeye uygun gıda fazlasını bildirebilmesini kolaylaştırmayı hedefliyoruz.</p>
+          <a class="btn btn-outline" href="{{root}}gida-fazlasi-bildir/">Gıda Fazlası Bildir</a>
+        </div>
+      </aside>
+      <form class="umut-form" data-umut-form novalidate aria-labelledby="ib-form-title">
+        <h2 id="ib-form-title" class="field--full form-title">İletişime Geç</h2>
+        <p class="service-note field--full" role="note">Gönderim henüz etkin değil.</p>
+        <div class="field">
+          <label for="i-ad">Kuruluş / Ad Soyad</label>
+          <input id="i-ad" name="ad" type="text" autocomplete="organization" required>
+        </div>
+        <div class="field">
+          <label for="i-alan">İş Birliği Alanı</label>
+          <select id="i-alan" name="alan" required>
+            <option value="" selected disabled hidden></option>
+            <option>Satış Noktaları</option>
+            <option>Gıda Tedarikçileri</option>
+            <option>Veteriner Hekimler</option>
+            <option>İlgili Kurumlar</option>
+          </select>
+        </div>
+        <div class="field field--full">
+          <label for="i-eposta">E-posta</label>
+          <input id="i-eposta" name="eposta" type="email" autocomplete="email" inputmode="email" required>
+        </div>
+        <div class="field field--full">
+          <label for="i-mesaj">Mesaj</label>
+          <textarea id="i-mesaj" name="mesaj" rows="5" required></textarea>
+        </div>
+        <div class="form-actions field--full">
+          <button class="btn btn-primary btn-lg" type="submit" disabled>İletişime Geç</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>

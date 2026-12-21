@@ -218,4 +218,85 @@
       if (e.target.name === "alan") applyAlan(e.target.value, true);
     });
   }
+  /* Formlar: alan doğrulaması ve durumlar. Veri gönderilmez, saklanmaz; fotoğraf yalnız yerel önizlemedir. */
+  var MSG = {
+    required: "Lütfen bu alanı doldur.",
+    email: "Lütfen geçerli bir e-posta adresi gir.",
+    ready: "Bilgilerin hazır. Gönderim henüz etkin değil."
+  };
+  document.querySelectorAll("form[data-umut-form]").forEach(function (f) {
+    var submit = f.querySelector('[type="submit"]');
+    var status = f.querySelector(".form-status");
+    if (submit) submit.disabled = false; // JS yokken gönderim düğmesi kapalı kalır
+    var errId = 0;
+    var check = function (el) {
+      var box = el.closest(".field");
+      var msg = "";
+      var v = (el.value || "").trim();
+      if (el.required && !v) msg = MSG.required;
+      else if (el.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = MSG.email;
+      else if (el.type === "number" && v && !(Number(v) > 0)) msg = MSG.required;
+      var err = box && box.querySelector(".field-error[data-for='" + el.id + "']");
+      if (msg) {
+        if (!err && box) {
+          err = document.createElement("p");
+          err.className = "field-error";
+          err.id = "hata-" + (++errId) + "-" + el.id;
+          err.setAttribute("data-for", el.id);
+          box.appendChild(err);
+        }
+        if (err) { err.textContent = msg; el.setAttribute("aria-describedby", err.id); }
+        el.setAttribute("aria-invalid", "true");
+        if (box) box.classList.add("has-error");
+      } else {
+        if (err) err.remove();
+        el.removeAttribute("aria-invalid");
+        el.removeAttribute("aria-describedby");
+        if (box && !box.querySelector(".field-error")) box.classList.remove("has-error");
+      }
+      return !msg;
+    };
+    var fields = function () { return f.querySelectorAll("input:not([type=file]), select, textarea"); };
+    fields().forEach(function (el) {
+      el.addEventListener("blur", function () { if (el.value || el.getAttribute("aria-invalid")) check(el); });
+      el.addEventListener("input", function () {
+        if (el.getAttribute("aria-invalid")) check(el);
+        if (status) { status.textContent = ""; status.className = "form-status"; }
+      });
+    });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var first = null;
+      fields().forEach(function (el) { if (!check(el) && !first) first = el; });
+      if (first) {
+        status.textContent = "";
+        status.className = "form-status";
+        first.focus();
+        return;
+      }
+      status.textContent = MSG.ready;
+      status.className = "form-status is-ready";
+    });
+
+    /* İsteğe bağlı fotoğraf: yalnız yerel önizleme ve temizleme */
+    var ph = f.querySelector("[data-photo]");
+    if (ph) {
+      var input = ph.querySelector('input[type="file"]');
+      var prev = ph.querySelector(".photo-preview");
+      var img = prev.querySelector("img");
+      var url = null;
+      var clear = function () {
+        if (url) URL.revokeObjectURL(url);
+        url = null; input.value = ""; img.removeAttribute("src"); prev.hidden = true;
+      };
+      input.addEventListener("change", function () {
+        var file = input.files && input.files[0];
+        if (!file || !/^image\//.test(file.type)) { clear(); return; }
+        if (url) URL.revokeObjectURL(url);
+        url = URL.createObjectURL(file);
+        img.src = url; prev.hidden = false;
+      });
+      ph.querySelector("[data-photo-clear]").addEventListener("click", function () { clear(); input.focus(); });
+    }
+  });
 })();
