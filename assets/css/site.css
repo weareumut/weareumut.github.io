@@ -138,7 +138,10 @@ p { margin: 0 0 1em; }
 @media (max-width: 860px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-media { order: 2; }
-  @media (max-width: 480px) {
+  .quick-qr-card { grid-template-columns: auto 1fr; }
+  .quick-qr-card .btn { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
   .hero-copy .btn-row .btn { flex: 1 1 100%; }
 }
 
@@ -384,3 +387,4 @@ p { margin: 0 0 1em; }
   .impact-card { align-items: center; }
   .impact-card .photo { flex: none; aspect-ratio: 4 / 3; min-height: 0; }
 }
+.campaign-panel h2 { max-width: none; padding-inline-end: calc(9% + clamp(44px, 6vw, 72px)); }
