@@ -1,5 +1,73 @@
 {
-  "_not": "Yalnız kaynağı doğrulanmış ve proje sahibince onaylanmış raporlar eklenir. Kurgusal veya test verisi eklenmez. alan: beslenme | tedavi | acil. kaynak_turu: dis (Dış Kuruluş Raporu). Boş bırakılan alanlar 'Bu bilgi kaynak raporda belirtilmemiştir.' olarak gösterilir.",
-  "alanlar": ["baslik", "alan", "kaynak_turu", "kurulus", "bolge", "faaliyet_tarihi", "rapor_tarihi", "durum", "butce", "harcama", "gorseller", "rapor_url", "kaynak_url"],
-  "reports": []
+  "_not": "Yalnız kaynağı doğrulanmış ve proje sahibince onaylanmış raporlar eklenir. Kurgusal veya test verisi eklenmez. alan: beslenme | tedavi | acil. kaynak_turu: dis (Dış Kuruluş Raporu). Boş bırakılan alanlar 'Bu bilgi kaynak raporda belirtilmemiştir.' olarak gösterilir. alan tek değer veya liste olabilir. ozet: kaynakta yer alan bilgilere dayanan kısa özgün Türkçe özet. Kaynakların fotoğraf, logo veya raporları kopyalanmaz.",
+  "alanlar": [
+    "baslik",
+    "alan",
+    "kaynak_turu",
+    "kurulus",
+    "bolge",
+    "faaliyet_tarihi",
+    "rapor_tarihi",
+    "durum",
+    "butce",
+    "harcama",
+    "gorseller",
+    "rapor_url",
+    "kaynak_url",
+    "ozet"
+  ],
+  "reports": [
+    {
+      "baslik": "Savaş bölgelerindeki hayvanlara destek",
+      "alan": [
+        "acil"
+      ],
+      "kaynak_turu": "dis",
+      "kurulus": "Animals Australia",
+      "ozet": "Animals Australia’nın acil hibe programı kapsamında, savaş ve çatışma bölgelerinde çalışan yerel hayvan koruma kuruluşlarına verdiği destek. Kaynak sayfa; yaralı hayvanların kurtarılması ve bakımı, mama ve malzeme ulaştırılması, barınak yapımı ve veteriner hizmetleri gibi çalışmaları aktarır.",
+      "bolge": "Lübnan, Gazze, Ukrayna, Afganistan, Suriye, Irak, Myanmar",
+      "rapor_tarihi": "4 Ekim 2024 (kaynak sayfadaki son güncelleme)",
+      "gorseller": "Kaynak sayfada yer alır.",
+      "kaynak_url": "https://animalsaustralia.org/our-work/emergency-grants-program/help-for-animals-caught-up-in-war/"
+    },
+    {
+      "baslik": "Gazze’de Sulala Animal Rescue’ya destek",
+      "alan": [
+        "acil",
+        "tedavi"
+      ],
+      "kaynak_turu": "dis",
+      "kurulus": "Animals Australia",
+      "ozet": "Animals Australia’nın Gazze’deki Sulala Animal Rescue’ya verdiği destek. Kaynak sayfaya göre Refah sınır kapısından 16 ton hayvan maması taşıyan bir tır Gazze’ye ulaşmıştır; Sulala hayvanlara bakım ve barınak sağlamayı sürdürmektedir.",
+      "bolge": "Gazze",
+      "rapor_tarihi": "16 Şubat 2024 (kaynak sayfadaki son güncelleme)",
+      "gorseller": "Kaynak sayfada yer alır.",
+      "kaynak_url": "https://animalsaustralia.org/our-work/emergency-grants-program/gazas-only-animal-welfare-org/"
+    },
+    {
+      "baslik": "Depremde HAYTAP çalışmaları",
+      "alan": [
+        "acil"
+      ],
+      "kaynak_turu": "dis",
+      "kurulus": "HAYTAP",
+      "ozet": "HAYTAP’ın deprem bölgesindeki çalışmalarına ait fotoğraf galerisi. Sayfa ayrıntılı metin veya sayısal veri içermez; Kahramanmaraş, Osmaniye, Malatya ve Hatay’daki sahra hastanesi çadırlarına ilişkin sayfalara bağlantı verir.",
+      "gorseller": "Kaynak sayfada yer alır.",
+      "kaynak_url": "https://www.haytap.org/tr/kurtarma-oykulerimiz/depremde-haytap-calismalari?anahtar=deprem"
+    },
+    {
+      "baslik": "2023 Yılı Faaliyet Raporu",
+      "alan": [
+        "beslenme",
+        "tedavi",
+        "acil"
+      ],
+      "kaynak_turu": "dis",
+      "kurulus": "HAYTAP",
+      "ozet": "HAYTAP’ın 2023 yılına ait faaliyet raporu sayfası. Kuruluş, gelen bağışların harcandığı yerleri bu raporda kalem kalem paylaştığını belirtir; ayrıntılar kaynak sayfadadır.",
+      "faaliyet_tarihi": "2023",
+      "rapor_url": "https://www.haytap.org/tr/haytap-2023-yili-faaliyet-raporu",
+      "kaynak_url": "https://www.haytap.org/tr/haytap-2023-yili-faaliyet-raporu"
+    }
+  ]
 }

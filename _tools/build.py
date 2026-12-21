@@ -38,6 +38,8 @@ def render(tpl, ctx):
         return str(ctx.get(key, m.group(0)))
     return re.sub(r"\{\{(\w+)\}\}", rep, tpl)
 
+SITE_URL = "https://weareumut.github.io/"  # proje sahibince onaylı alan adı; QR bu adrese gider
+
 def page(out_rel, meta, body, lang, preview):
     depth = out_rel.count("/")
     root = "../" * depth
@@ -45,6 +47,9 @@ def page(out_rel, meta, body, lang, preview):
     extra = ""
     if meta.get("noindex"):
         extra += '\n<meta name="robots" content="noindex">'
+    if not preview and not meta.get("noindex"):
+        url = SITE_URL + (out_rel[:-len("index.html")] if out_rel.endswith("index.html") else out_rel)
+        extra += '\n<link rel="canonical" href="%s">' % url
     if preview:
         extra += '\n<script>document.documentElement.setAttribute("data-index-links","1")</script>'
         extra += '\n<meta name="claude:search" content="UMUT web sitesinin inceleme önizlemesi: sokak hayvanları için mama ürünleri, %20 sosyal taahhüt, gıda güvenliği ve bağış yolculuğu. Beyaz, bej ve yeşil kurumsal renklerle Türkçe arayüz.">'
@@ -130,7 +135,10 @@ def report_cards():
             if not r.get(k):
                 return miss
             return '<a class="text-link" href="%s" target="_blank" rel="noopener">%s</a>' % (e(r[k]), label)
-        rows = [("Bölge", val("bolge")), ("Destek Türü", e(ALAN[r["alan"]]) if r.get("alan") in ALAN else miss),
+        alan = r.get("alan") or []
+        alan = [alan] if isinstance(alan, str) else alan
+        alan = [a for a in alan if a in ALAN]
+        rows = [("Bölge", val("bolge")), ("Destek Türü", e(" · ".join(ALAN[a] for a in alan)) if alan else miss),
                 ("Faaliyet Tarihi", val("faaliyet_tarihi")), ("Rapor Tarihi", val("rapor_tarihi")),
                 ("Durum", val("durum")), ("Ayrılan Bütçe", val("butce")), ("Harcama Detayları", val("harcama")),
                 ("Saha Görselleri", val("gorseller")), ("Faaliyet Raporu", link("rapor_url", "Faaliyet Raporu")),
@@ -139,9 +147,10 @@ def report_cards():
         src = e(KAYNAK.get(r.get("kaynak_turu"), "")) + ((" · " + e(r["kurulus"])) if r.get("kurulus") else "")
         note = '<p class="ext-note">%s</p>' % EXT_NOTE if r.get("kaynak_turu") == "dis" else ""
         cards.append('        <article class="report-card" data-alan="%s">\n'
-                     '          <p class="src-tag">%s</p>\n          <h2>%s</h2>\n'
+                     '          <p class="src-tag">%s</p>\n          <h2>%s</h2>\n%s'
                      '          <dl class="spec report-spec">%s</dl>\n          %s\n        </article>'
-                     % (e(r.get("alan", "")), src, e(r.get("baslik", "")), dl, note))
+                     % (e(" ".join(alan)), src, e(r.get("baslik", "")),
+                        ('          <p class="report-sum">%s</p>\n' % e(r["ozet"])) if r.get("ozet") else "", dl, note))
     return "\n".join(cards), ("" if not cards else " hidden")
 
 def build(out_dir, preview=False):

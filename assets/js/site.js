@@ -33,6 +33,35 @@
     });
   });
 
+  /* Kişisel arşiv videoları: kapak görseli yerinde kalır; video yalnız "Videoyu İzle" ile yüklenir (preload yok) */
+  document.querySelectorAll("[data-archive-video]").forEach(function (box) {
+    var btn = box.querySelector(".play-btn");
+    var img = box.querySelector("img");
+    if (!btn || !img) return;
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      var v = document.createElement("video");
+      v.controls = true; v.muted = true; v.playsInline = true; v.preload = "none";
+      v.setAttribute("playsinline", "");
+      v.poster = img.currentSrc || img.src;
+      v.width = 540; v.height = 960;
+      v.setAttribute("aria-label", btn.getAttribute("data-label") || img.alt);
+      var src = document.createElement("source");
+      src.src = box.getAttribute("data-archive-video"); src.type = "video/mp4";
+      v.appendChild(src);
+      box.classList.add("is-playing");
+      box.appendChild(v);
+      btn.remove();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { v.focus(); });
+      else v.focus();
+    });
+  });
+  /* Aynı anda tek video oynar */
+  document.addEventListener("play", function (e) {
+    document.querySelectorAll("video").forEach(function (o) { if (o !== e.target && !o.paused) o.pause(); });
+  }, true);
+
   /* QR ürün seçici */
   var chooser = document.getElementById("product-chooser");
   if (chooser) {
@@ -131,9 +160,8 @@
     acil:     { ad: "Acil Destek",      ikon: "icon-barinak.svg" },
     genel:    { ad: "Genel Destek",     ikon: "icon-bagis.svg" }
   };
-  /* Dış bağış bağlantısı: resmî hedef doğrulanıp proje sahibi onaylayana kadar BOŞ kalır.
-     Boşken düğme devre dışıdır; dolu olduğunda yeni sekmede açılır. Dönüş ödeme onayı değildir. */
-  var DONATION_URL = "";
+  /* Dış bağış bağlantısı (Animals Australia, proje sahibince onaylı) HTML'de düz bağlantıdır:
+     JS gerektirmeden yeni sekmede açılır. UMUT ödeme almaz; dönüş ödeme onayı değildir. */
 
   var form = document.getElementById("destek-form");
   if (form) {
@@ -175,16 +203,6 @@
       ik.setAttribute("src", ik.getAttribute("src").replace(/icon-[a-z-]+\.svg$/, d.ikon));
       ozet.setAttribute("data-state", "chosen");
     }
-    var ext = document.getElementById("dis-baglanti");
-    if (DONATION_URL && /^https:\/\//.test(DONATION_URL)) {
-      ext.removeAttribute("aria-disabled");
-      document.getElementById("baglanti-durum").hidden = true;
-      document.getElementById("yeni-sekme").hidden = false;
-      ext.setAttribute("aria-describedby", "yeni-sekme");
-      ext.addEventListener("click", function () { window.open(DONATION_URL, "_blank", "noopener"); });
-    } else {
-      ext.addEventListener("click", function (e) { e.preventDefault(); });
-    }
   }
 
   /* Etki Raporları: tek ortak arşiv, destek türü filtresi (?alan=) */
@@ -200,7 +218,7 @@
       if (rb) rb.checked = true;
       var shown = 0;
       cards.forEach(function (c) {
-        var ok = val === "tumu" || c.getAttribute("data-alan") === val;
+        var ok = val === "tumu" || (" " + c.getAttribute("data-alan") + " ").indexOf(" " + val + " ") > -1;
         c.hidden = !ok; if (ok) shown++;
       });
       empty.hidden = shown > 0;
