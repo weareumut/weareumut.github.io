@@ -51,7 +51,12 @@ def page(out_rel, meta, body, lang, preview):
     ctx = {"root": root, "title": html.escape(meta.get("title", "UMUT"), quote=True),
            "description": html.escape(meta.get("description", ""), quote=True),
            "lang": lang, "dir": LANGS[lang]["dir"], "extra_head": extra}
+    # Alt gezinme parçaları: {{subnav:ad}} -> partials/subnav-ad.html
+    body = re.sub(r"\{\{subnav:(\w+)\}\}", lambda m: read(os.path.join(SRC, f"partials/subnav-{m.group(1)}.html")).rstrip("\n"), body)
     out = render(head, ctx) + render(body, ctx) + render(foot, ctx)
+    sub = meta.get("sub")
+    if sub:
+        out = out.replace(f'data-sub="{sub}">', f'data-sub="{sub}" aria-current="page">', 1)
     nav = meta.get("nav")
     if nav:
         out = out.replace(f'data-nav="{nav}">', f'data-nav="{nav}" aria-current="page">', 1)
