@@ -95,7 +95,7 @@ p { margin: 0 0 1em; }
 .header-hand { display: none; }
 @media (min-width:1320px) {
   .header-hand { display: flex; flex: 1 1 32px; min-width: 32px; align-self: stretch; align-items: flex-start; justify-content: center; pointer-events: none; }
-  .header-hand img { width: 32px; height: 62px; object-fit: contain; object-position: top center; }
+  .header-hand img { width: 32px; height: 62px; object-fit: contain; object-position: top center; transform: scaleY(1.18); transform-origin: top center; }
 }
 .nav-toggle { display: none; }
 .site-nav { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
